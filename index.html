@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>+ Cor na Cidade · Arte Urbana Legal em Blumenau</title>
+<meta name="description" content="Conectamos grafiteiros com donos de muros cinzas em Blumenau, SC. Arte urbana regularizada com autorização legal automática.">
+<meta property="og:title" content="+ Cor na Cidade">
+<meta property="og:description" content="Match entre artistas e muros. Arte legal. Blumenau mais colorida.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111315;
+  --bg2:#1a1c1f;
+  --bg3:#222528;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#f0ece4;
+  --text2:rgba(240,236,228,0.55);
+  --text3:rgba(240,236,228,0.3);
+  --green:#00f5c4;
+  --pink:#ff3cac;
+  --yellow:#ffcf33;
+  --purple:#9b6dff;
+  --green-bg:rgba(0,245,196,0.08);
+  --green-border:rgba(0,245,196,0.2);
+  --pink-bg:rgba(255,60,172,0.08);
+  --pink-border:rgba(255,60,172,0.2);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+}
+
+/* ── SCREEN NAV ── */
+.screen-nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:200;
+  background:rgba(17,19,21,0.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  height:54px;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.screen-nav::-webkit-scrollbar{display:none}
+.logo{
+  font-family:'Space Mono',monospace;
+  font-size:15px;
+  font-weight:700;
+  color:var(--green);
+  white-space:nowrap;
+  margin-right:12px;
+  flex-shrink:0;
+}
+.logo em{color:var(--pink);font-style:normal}
+.screen-nav-sep{width:1px;height:20px;background:var(--border2);flex-shrink:0;margin:0 4px}
+.snav-btn{
+  flex-shrink:0;
+  background:transparent;
+  color:var(--text2);
+  border:1px solid transparent;
+  padding:5px 12px;
+  border-radius:20px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all 0.15s;
+}
+.snav-btn:hover{color:var(--text);border-color:var(--border2)}
+.snav-btn.active{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:54px;min-height:100vh;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ── HOME ── */
+.hero{
+  padding:72px 24px 56px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-120px;left:50%;
+  transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(ellipse, rgba(0,245,196,0.06) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,60,172,0.1);
+  color:var(--pink);
+  border:1px solid rgba(255,60,172,0.25);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  padding:6px 16px;
+  border-radius:20px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-tag::before{content:'●';font-size:7px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1.hero-title{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(42px,10vw,72px);
+  font-weight:700;
+  line-height:1.0;
+  letter-spacing:-3px;
+  margin-bottom:24px;
+  animation:fadeUp 0.6s 0.1s ease both;
+}
+.h1-line2{display:block;color:var(--green)}
+.h1-line3{display:block;color:var(--pink)}
+.hero-sub{
+  font-size:16px;
+  color:var(--text2);
+  max-width:460px;
+  margin:0 auto 40px;
+  line-height:1.7;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero-btns{
+  display:flex;gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  animation:fadeUp 0.6s 0.3s ease both;
+}
+.btn-green{
+  background:var(--green);
+  color:#0a0c0e;
+  border:none;
+  padding:14px 28px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,245,196,0.25)}
+.btn-pink-outline{
+  background:transparent;
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  padding:13px 28px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform 0.15s,background 0.15s;
+}
+.btn-pink-outline:hover{background:var(--pink-bg);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:0 24px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--bg2);
+}
+.stat{
+  padding:24px 16px;
+  text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(28px,6vw,40px);
+  font-weight:700;
+  color:var(--green);
+  line-height:1;
+}
+.stat-l{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.4}
+
+/* MANIFESTO */
+.manifesto{
+  padding:64px 24px;
+  max-width:640px;
+  margin:0 auto;
+}
+.label{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--text3);
+  margin-bottom:20px;
+}
+.manifesto blockquote{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(18px,4vw,24px);
+  line-height:1.5;
+  color:var(--text);
+  border-left:3px solid var(--pink);
+  padding-left:22px;
+  margin-bottom:24px;
+}
+.manifesto blockquote strong{color:var(--green)}
+.manifesto p{font-size:15px;color:var(--text2);line-height:1.75}
+
+/* HOW */
+.how{padding:0 24px 64px}
+.how h2{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(24px,5vw,36px);
+  font-weight:700;
+  margin-bottom:32px;
+  line-height:1.2;
+}
+.steps{display:flex;flex-direction:column;gap:3px}
+.step{
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  padding:20px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  transition:border-color 0.2s;
+}
+.step:hover{border-color:var(--border2)}
+.step-n{
+  font-family:'Space Mono',monospace;
+  font-size:22px;
+  font-weight:700;
+  color:var(--green);
+  opacity:0.4;
+  min-width:32px;
+  line-height:1;
+  padding-top:2px;
+}
+.step h3{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.step p{font-size:13px;color:var(--text2);line-height:1.55}
+.step-ico{margin-left:auto;font-size:24px;flex-shrink:0}
+
+/* CTAS */
+.ctas{padding:0 24px 64px}
+.ctas h2{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(22px,4vw,30px);
+  font-weight:700;
+  margin-bottom:24px;
+}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta-card{
+  border-radius:14px;
+  padding:22px 18px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform 0.2s,border-color 0.2s;
+}
+.cta-card:hover{transform:translateY(-3px)}
+.cta-card.c-artist{background:rgba(0,245,196,0.06);border-color:rgba(0,245,196,0.18)}
+.cta-card.c-owner{background:rgba(255,60,172,0.06);border-color:rgba(255,60,172,0.18)}
+.cta-card.c-company{background:rgba(255,207,51,0.06);border-color:rgba(255,207,51,0.18)}
+.cta-card.c-support{background:rgba(155,109,255,0.06);border-color:rgba(155,109,255,0.18)}
+.cta-ico{font-size:26px;margin-bottom:10px;display:block}
+.cta-card h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.cta-card.c-artist h3{color:var(--green)}
+.cta-card.c-owner h3{color:var(--pink)}
+.cta-card.c-company h3{color:var(--yellow)}
+.cta-card.c-support h3{color:var(--purple)}
+.cta-card p{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px}
+.cta-pill{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+}
+.c-artist .cta-pill{background:rgba(0,245,196,0.12);color:var(--green)}
+.c-owner .cta-pill{background:rgba(255,60,172,0.12);color:var(--pink)}
+.c-company .cta-pill{background:rgba(255,207,51,0.12);color:var(--yellow)}
+.c-support .cta-pill{background:rgba(155,109,255,0.12);color:var(--purple)}
+
+/* HABEAS */
+.habeas{padding:0 24px 64px}
+.habeas-card{
+  background:rgba(0,245,196,0.04);
+  border:1px solid var(--green-border);
+  border-radius:16px;
+  padding:28px 22px;
+}
+.habeas-card h2{
+  font-family:'Space Mono',monospace;
+  font-size:22px;
+  color:var(--green);
+  margin-bottom:12px;
+}
+.habeas-card > p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.habeas-items{display:flex;flex-direction:column;gap:11px}
+.hi{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(240,236,228,0.65)}
+.hdot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* MAPA */
+.section-wrap{padding:24px 24px 64px}
+.section-wrap h2{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(22px,4vw,30px);
+  font-weight:700;
+  margin-bottom:6px;
+}
+.section-meta{font-size:13px;color:var(--text3);margin-bottom:20px}
+.filter-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px;padding-bottom:2px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-btn{
+  flex-shrink:0;
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border2);
+  padding:6px 14px;
+  border-radius:20px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;
+  cursor:pointer;
+}
+.filter-btn.active{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+
+/* MAP MOCK */
+.map-mock{
+  border-radius:14px;
+  border:1px solid var(--border);
+  height:220px;
+  background:var(--bg2);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.map-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+.map-mock-label{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  color:var(--text3);
+  text-align:center;
+  z-index:1;
+  line-height:1.6;
+}
+.pin{
+  position:absolute;
+  width:13px;height:13px;
+  border-radius:50%;
+  border:2px solid var(--bg);
+  cursor:pointer;
+  transition:transform 0.15s;
+}
+.pin:hover{transform:scale(1.4)}
+.map-legend{display:flex;gap:16px;flex-wrap:wrap}
+.ml-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3)}
+.ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* WALL CARDS */
+.wall-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:border-color 0.2s;
+}
+.wall-card:hover{border-color:var(--border2)}
+.wall-thumb{
+  width:52px;height:52px;
+  border-radius:8px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.wall-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.wall-meta{font-size:12px;color:var(--text2)}
+.badge{
+  margin-left:auto;
+  font-size:10px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:8px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.badge-green{background:rgba(0,245,196,0.12);color:var(--green)}
+.badge-pink{background:rgba(255,60,172,0.12);color:var(--pink)}
+.badge-yellow{background:rgba(255,207,51,0.12);color:var(--yellow)}
+.badge-gray{background:rgba(255,255,255,0.06);color:var(--text2)}
+
+/* ARTISTAS */
+.search-input{
+  width:100%;
+  padding:12px 16px;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  outline:none;
+  margin-bottom:14px;
+  transition:border-color 0.2s;
+}
+.search-input:focus{border-color:rgba(0,245,196,0.4)}
+.search-input::placeholder{color:var(--text3)}
+.artists-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.artist-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.artist-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.artist-thumb{
+  height:100px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+}
+.artist-info{padding:14px}
+.artist-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.artist-style{font-size:11px;color:var(--text3);margin-bottom:8px}
+.artist-foot{display:flex;align-items:center;justify-content:space-between}
+.rating{font-size:12px;color:var(--yellow)}
+.price{font-size:11px;color:var(--text3)}
+
+/* PERFIL ARTISTA */
+.profile-hero{
+  padding:32px 24px 24px;
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  border-bottom:1px solid var(--border);
+}
+.profile-avatar{
+  width:72px;height:72px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+}
+.profile-name{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;margin-bottom:4px}
+.profile-style{font-size:13px;color:var(--text2);margin-bottom:10px}
+.profile-tags{display:flex;gap:6px;flex-wrap:wrap}
+.profile-tag{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  font-size:11px;
+  padding:3px 10px;
+  border-radius:12px;
+  color:var(--text2);
+}
+.profile-bio{padding:20px 24px;font-size:14px;color:var(--text2);line-height:1.7;border-bottom:1px solid var(--border)}
+.portfolio-grid{
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.port-item{
+  aspect-ratio:1;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+}
+.hire-bar{
+  position:sticky;
+  bottom:0;
+  padding:16px 24px;
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:10px;
+}
+.hire-bar .btn-green{flex:1;padding:16px}
+.hire-bar .btn-pink-outline{padding:16px 20px}
+
+/* VALIDAÇÃO */
+.valid-page{
+  padding:56px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.valid-glow{
+  width:88px;height:88px;
+  border-radius:50%;
+  background:rgba(0,245,196,0.1);
+  border:1.5px solid rgba(0,245,196,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;
+  margin-bottom:22px;
+}
+.valid-title{
+  font-family:'Space Mono',monospace;
+  font-size:22px;
+  font-weight:700;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.valid-sub{font-size:14px;color:var(--text2);margin-bottom:32px;line-height:1.6}
+.valid-card{
+  width:100%;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.vrow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.vrow:last-child{border-bottom:none}
+.vl{color:var(--text3)}
+.vv{color:var(--text);font-weight:500;text-align:right;max-width:60%}
+.valid-qr{
+  padding:16px;
+  background:rgba(0,245,196,0.05);
+  border:1px solid var(--green-border);
+  border-radius:10px;
+  width:100%;
+  text-align:center;
+}
+.qr-sub{font-size:11px;color:var(--text3);margin-bottom:4px}
+.qr-hash{font-family:'Space Mono',monospace;font-size:13px;color:var(--green)}
+
+/* DASHBOARD */
+.dash-wrap{padding:24px}
+.dash-top{
+  display:flex;align-items:center;
+  gap:14px;margin-bottom:28px;
+}
+.dash-ava{
+  width:50px;height:50px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;
+  font-weight:700;font-size:16px;
+}
+.dash-hey{font-size:12px;color:var(--text3)}
+.dash-uname{font-size:18px;font-weight:700}
+.dash-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.dc{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+.dc-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.dc-v{
+  font-family:'Space Mono',monospace;
+  font-size:26px;font-weight:700;line-height:1;
+}
+.dc-s{font-size:11px;color:var(--text3);margin-top:5px}
+.section-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.proj-item{
+  display:flex;align-items:center;
+  gap:12px;
+  padding:14px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:8px;
+}
+.pdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ptitle{font-size:13px;font-weight:600}
+.pmeta{font-size:11px;color:var(--text3)}
+.pstatus{
+  margin-left:auto;
+  font-size:10px;font-weight:700;
+  padding:3px 8px;border-radius:8px;
+  white-space:nowrap;
+}
+.s-pago{background:rgba(0,245,196,0.1);color:var(--green)}
+.s-and{background:rgba(255,207,51,0.1);color:var(--yellow)}
+.s-prop{background:rgba(155,109,255,0.1);color:var(--purple)}
+
+/* BEFORE/AFTER */
+.before-after{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin-bottom:16px;
+}
+.ba-item{border-radius:10px;overflow:hidden;height:80px;display:flex;align-items:center;justify-content:center}
+.ba-label{font-size:10px;font-weight:700;text-align:center;margin-bottom:4px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.approve-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.btn-approve{
+  padding:11px;border-radius:8px;
+  background:rgba(0,245,196,0.1);
+  border:1px solid rgba(0,245,196,0.25);
+  color:var(--green);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:13px;cursor:pointer;
+  transition:background 0.2s;
+}
+.btn-approve:hover{background:rgba(0,245,196,0.18)}
+.btn-contest{
+  padding:11px;border-radius:8px;
+  background:rgba(255,60,172,0.07);
+  border:1px solid rgba(255,60,172,0.2);
+  color:var(--pink);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:13px;cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+  padding:40px 24px 32px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Space Mono',monospace;
+  font-size:18px;font-weight:700;
+  color:var(--green);margin-bottom:8px;
+}
+.footer-logo em{color:var(--pink);font-style:normal}
+.footer p{font-size:12px;color:var(--text3);line-height:1.7}
+
+/* BACK BTN */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:transparent;
+  color:var(--text2);
+  border:none;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;
+  cursor:pointer;
+  padding:16px 24px 0;
+}
+.back-btn:hover{color:var(--text)}
+
+/* MODAL OVERLAY (static height trick) */
+.modal-wrap{
+  min-height:400px;
+  background:rgba(0,0,0,0.7);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+  padding:20px;
+  margin:0 24px 24px;
+}
+.modal{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:28px 22px;
+  width:100%;
+  max-width:360px;
+}
+.modal h3{
+  font-family:'Space Mono',monospace;
+  font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:8px;
+}
+.modal p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:6px}
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:11px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;
+  outline:none;
+}
+.field textarea{height:90px;resize:none}
+.field select option{background:var(--bg2)}
+.modal-btns{display:flex;gap:8px;margin-top:20px}
+.modal-btns .btn-green{flex:1;padding:13px}
+.modal-cancel{
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--text2);
+  padding:13px 18px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<nav class="screen-nav">
+  <div class="logo"><em>+</em> COR NA CIDADE</div>
+  <div class="screen-nav-sep"></div>
+  <button class="snav-btn active" onclick="show('home',this)">Home</button>
+  <button class="snav-btn" onclick="show('mapa',this)">Mapa</button>
+  <button class="snav-btn" onclick="show('artistas',this)">Artistas</button>
+  <button class="snav-btn" onclick="show('perfil',this)">Perfil Artista</button>
+  <button class="snav-btn" onclick="show('validar',this)">Habeas Corpus</button>
+  <button class="snav-btn" onclick="show('dash-artista',this)">Dashboard Artista</button>
+  <button class="snav-btn" onclick="show('dash-prop',this)">Dashboard Dono</button>
+  <button class="snav-btn" onclick="show('cadastro-muro',this)">Cadastrar Muro</button>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-tag">Blumenau, SC · Arte Urbana Legal</div>
+    <h1 class="hero-title">Arte que<br><span class="h1-line2">pinta</span><br><span class="h1-line3">a cidade</span></h1>
+    <p class="hero-sub">Conectamos grafiteiros com donos de muros cinzas. Regularizamos a arte urbana, emitimos autorização legal e garantimos pagamento justo.</p>
+    <div class="hero-btns">
+      <button class="btn-green" onclick="show('artistas',document.querySelectorAll('.snav-btn')[2])">Sou Grafiteiro →</button>
+      <button class="btn-pink-outline" onclick="show('cadastro-muro',document.querySelectorAll('.snav-btn')[7])">Tenho um Muro →</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n" id="s1">0</div><div class="stat-l">Muros<br>disponíveis</div></div>
+    <div class="stat"><div class="stat-n" id="s2">0</div><div class="stat-l">Artistas<br>ativos</div></div>
+    <div class="stat"><div class="stat-n" id="s3">0</div><div class="stat-l">Obras<br>realizadas</div></div>
+  </div>
+
+  <section class="manifesto">
+    <div class="label">Nosso manifesto</div>
+    <blockquote>O pixo é um grito.<br><strong>A nossa plataforma é a resposta.</strong></blockquote>
+    <p>Blumenau debate o grafite nas ruas. Em vez de criminalizar, criamos uma ponte legal entre quem quer pintar e quem quer ter arte no seu muro — com autorização, contrato digital e pagamento justo para o artista.</p>
+  </section>
+
+  <section class="how">
+    <div class="label">Como funciona</div>
+    <h2>Três passos.<br>Arte na rua.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div>
+          <h3>Match no mapa</h3>
+          <p>Artista encontra muro disponível ou dono convida artista do diretório</p>
+        </div>
+        <div class="step-ico">🗺️</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div>
+          <h3>Habeas Corpus da Arte</h3>
+          <p>Geração automática do documento legal com QR Code para fiscalização</p>
+        </div>
+        <div class="step-ico">📄</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div>
+          <h3>Obra aprovada, pagamento liberado</h3>
+          <p>Escrow garante que o artista recebe após aprovação do proprietário</p>
+        </div>
+        <div class="step-ico">💸</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ctas">
+    <div class="label">Para quem é</div>
+    <h2>Qual é o seu papel?</h2>
+    <div class="cta-grid">
+      <div class="cta-card c-artist" onclick="show('artistas',document.querySelectorAll('.snav-btn')[2])">
+        <span class="cta-ico">🎨</span>
+        <h3>Grafiteiro</h3>
+        <p>Encontre muros, receba pagamentos justos e tenha sua arte protegida por lei.</p>
+        <span class="cta-pill">Quero pintar →</span>
+      </div>
+      <div class="cta-card c-owner" onclick="show('cadastro-muro',document.querySelectorAll('.snav-btn')[7])">
+        <span class="cta-ico">🏠</span>
+        <h3>Dono de Muro</h3>
+        <p>Transforme seu muro cinza em arte. Você decide o estilo e o artista.</p>
+        <span class="cta-pill">Quero arte →</span>
+      </div>
+      <div class="cta-card c-company">
+        <span class="cta-ico">🏢</span>
+        <h3>Empresa</h3>
+        <p>Patrocine obras urbanas e associe sua marca à cultura local de Blumenau.</p>
+        <span class="cta-pill">Contratar →</span>
+      </div>
+      <div class="cta-card c-support">
+        <span class="cta-ico">🙌</span>
+        <h3>Apoiador</h3>
+        <p>Acredita na arte urbana legal? Apoie o movimento e ajude a cidade a ganhar cor.</p>
+        <span class="cta-pill">Apoiar →</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="habeas" style="padding:0 24px 64px">
+    <div class="habeas-card">
+      <h2>⚖️ Habeas Corpus da Arte</h2>
+      <p>Nossa inovação jurídica: documento legal gerado automaticamente que protege o artista na rua. Policiais e fiscais escaneiam o QR Code e confirmam a autorização em segundos.</p>
+      <div class="habeas-items">
+        <div class="hi"><div class="hdot"></div>Nome e CPF do artista e do proprietário</div>
+        <div class="hi"><div class="hdot"></div>Endereço exato e período autorizado de execução</div>
+        <div class="hi"><div class="hdot"></div>QR Code verificável publicamente em tempo real</div>
+        <div class="hi"><div class="hdot"></div>Cláusula de autonomia criativa ou briefing contratual</div>
+        <div class="hi"><div class="hdot"></div>Validade jurídica: Art. 299 e Art. 171 do Código Penal</div>
+      </div>
+      <button class="btn-green" style="margin-top:22px;width:100%;padding:14px" onclick="show('validar',document.querySelectorAll('.snav-btn')[4])">Ver exemplo de validação →</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo"><em>+</em> COR NA CIDADE</div>
+    <p>Blumenau, SC · cadastreseumuro.com.br<br>Arte urbana regularizada. Cultura sem medo.<br><br>© 2025 Cor na Cidade · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- ═══════════ MAPA ═══════════ -->
+<div id="page-mapa" class="page">
+  <div class="section-wrap">
+    <div class="label">Explore</div>
+    <h2>Mapa de Muros</h2>
+    <p class="section-meta">Blumenau e região · 47 muros cadastrados</p>
+    <div class="filter-row">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Disponível</button>
+      <button class="filter-btn">Reservado</button>
+      <button class="filter-btn">Em análise</button>
+      <button class="filter-btn">Pintado</button>
+    </div>
+    <div class="map-mock">
+      <div class="map-grid-lines"></div>
+      <div class="pin" style="background:#00f5c4;top:32%;left:42%" title="Rua Iguaçu · Disponível"></div>
+      <div class="pin" style="background:#00f5c4;top:48%;left:58%" title="Av. Beira Rio · Disponível"></div>
+      <div class="pin" style="background:#ff3cac;top:58%;left:63%" title="Galpão Pomerode · Reservado"></div>
+      <div class="pin" style="background:#ffcf33;top:42%;left:22%" title="Muro Garcia · Em análise"></div>
+      <div class="pin" style="background:#555;top:66%;left:48%" title="Vila Nova · Pintado"></div>
+      <div class="pin" style="background:#555;top:28%;left:72%" title="Escola Básica · Pintado"></div>
+      <div class="pin" style="background:#00f5c4;top:38%;left:78%" title="Rua 7 de Setembro · Disponível"></div>
+      <div class="map-mock-label">Google Maps integrado<br>na versão completa</div>
+    </div>
+    <div class="map-legend" style="margin-bottom:24px">
+      <div class="ml-item"><div class="ml-dot" style="background:#00f5c4"></div>Disponível</div>
+      <div class="ml-item"><div class="ml-dot" style="background:#ff3cac"></div>Reservado</div>
+      <div class="ml-item"><div class="ml-dot" style="background:#ffcf33"></div>Em análise</div>
+      <div class="ml-item"><div class="ml-dot" style="background:#555"></div>Pintado</div>
+    </div>
+    <div class="wall-card" onclick="show('perfil',document.querySelectorAll('.snav-btn')[3])">
+      <div class="wall-thumb" style="background:linear-gradient(135deg,#0d2b24,#1a5c44)">🧱</div>
+      <div>
+        <div class="wall-title">Muro da Rua Iguaçu</div>
+        <div class="wall-meta">Centro · 8m × 4m · Arte livre</div>
+      </div>
+      <span class="badge badge-green">DISPONÍVEL</span>
+    </div>
+    <div class="wall-card">
+      <div class="wall-thumb" style="background:linear-gradient(135deg,#2b1020,#5c1a3a)">🏭</div>
+      <div>
+        <div class="wall-title">Galpão Pomerode</div>
+        <div class="wall-meta">Pomerode · 12m × 5m · Pago</div>
+      </div>
+      <span class="badge badge-pink">RESERVADO</span>
+    </div>
+    <div class="wall-card">
+      <div class="wall-thumb" style="background:linear-gradient(135deg,#2b2400,#5c4d00)">🏫</div>
+      <div>
+        <div class="wall-title">Muro Garcia</div>
+        <div class="wall-meta">Garcia · 6m × 3m · Arte livre</div>
+      </div>
+      <span class="badge badge-yellow">EM ANÁLISE</span>
+    </div>
+    <div class="wall-card">
+      <div class="wall-thumb" style="background:linear-gradient(135deg,#1a1a2b,#2a2a4c)">🏠</div>
+      <div>
+        <div class="wall-title">Rua 7 de Setembro</div>
+        <div class="wall-meta">Centro · 5m × 3m · Arte livre</div>
+      </div>
+      <span class="badge badge-green">DISPONÍVEL</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ARTISTAS ═══════════ -->
+<div id="page-artistas" class="page">
+  <div class="section-wrap">
+    <div class="label">Diretório</div>
+    <h2>Artistas</h2>
+    <input class="search-input" type="text" placeholder="🔍  Buscar por nome artístico...">
+    <div class="filter-row">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Muralismo</button>
+      <button class="filter-btn">Realismo</button>
+      <button class="filter-btn">Bomb</button>
+      <button class="filter-btn">Geométrico</button>
+      <button class="filter-btn">Paisagismo</button>
+    </div>
+    <div class="artists-grid">
+      <div class="artist-card" onclick="show('perfil',document.querySelectorAll('.snav-btn')[3])">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#0a2018,#00c49a)">🎨</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#00f5c4">KREWS</div>
+          <div class="artist-style">Muralismo</div>
+          <div class="artist-foot"><span class="rating">★ 4.9</span><span class="price">R$45/m²</span></div>
+        </div>
+      </div>
+      <div class="artist-card" onclick="show('perfil',document.querySelectorAll('.snav-btn')[3])">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#200a14,#c02070)">✍️</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#ff3cac">PINHA</div>
+          <div class="artist-style">Realismo</div>
+          <div class="artist-foot"><span class="rating">★ 5.0</span><span class="price">R$60/m²</span></div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#201a00,#a08000)">🖌️</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#ffcf33">ZULU7</div>
+          <div class="artist-style">Geométrico</div>
+          <div class="artist-foot"><span class="rating">★ 4.8</span><span class="price">R$38/m²</span></div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#120a20,#6030c0)">🔠</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#9b6dff">MORSE</div>
+          <div class="artist-style">Bomb / Letras</div>
+          <div class="artist-foot"><span class="rating">★ 4.7</span><span class="price">R$30/m²</span></div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#0a1220,#205090)">🌊</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#60a0ff">SENA</div>
+          <div class="artist-style">Paisagismo</div>
+          <div class="artist-foot"><span class="rating">★ 4.6</span><span class="price">Livre</span></div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-thumb" style="background:linear-gradient(135deg,#0a2010,#207840)">🌿</div>
+        <div class="artist-info">
+          <div class="artist-name" style="color:#50c870">NINA</div>
+          <div class="artist-style">Natureza</div>
+          <div class="artist-foot"><span class="rating">★ 4.9</span><span class="price">R$50/m²</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PERFIL ARTISTA ═══════════ -->
+<div id="page-perfil" class="page">
+  <button class="back-btn" onclick="show('artistas',document.querySelectorAll('.snav-btn')[2])">← Voltar</button>
+  <div class="profile-hero">
+    <div class="profile-avatar" style="background:linear-gradient(135deg,#0a2018,#00c49a);color:#0a1a12">KW</div>
+    <div>
+      <div class="profile-name">KREWS</div>
+      <div class="profile-style">Muralismo · Blumenau, SC</div>
+      <div class="profile-tags">
+        <span class="profile-tag">Muralismo</span>
+        <span class="profile-tag">Urbano</span>
+        <span class="profile-tag">Personagens</span>
+        <span class="profile-tag">★ 4.9</span>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 24px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div style="text-align:center">
+      <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--green)">12</div>
+      <div style="font-size:11px;color:var(--text3)">Obras</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--yellow)">4.9</div>
+      <div style="font-size:11px;color:var(--text3)">Nota média</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--text)">R$45</div>
+      <div style="font-size:11px;color:var(--text3)">por m²</div>
+    </div>
+  </div>
+  <div class="profile-bio">Grafiteiro blumenauense com 8 anos de experiência em arte mural. Especializado em personagens urbanos de grande escala. Cada parede é uma oportunidade de contar uma história da cidade.</div>
+  <div class="portfolio-grid">
+    <div class="port-item" style="background:linear-gradient(135deg,#0a2018,#00c49a)">🏙️</div>
+    <div class="port-item" style="background:linear-gradient(135deg,#200a14,#c02070)">🦋</div>
+    <div class="port-item" style="background:linear-gradient(135deg,#0a1220,#205090)">🌊</div>
+    <div class="port-item" style="background:linear-gradient(135deg,#201a00,#a08000)">🌻</div>
+    <div class="port-item" style="background:linear-gradient(135deg,#120a20,#6030c0)">⚡</div>
+    <div class="port-item" style="background:linear-gradient(135deg,#0a2010,#207840)">🌿</div>
+  </div>
+  <div style="height:80px"></div>
+  <div class="hire-bar">
+    <button class="btn-green" onclick="document.getElementById('hire-modal').style.display='flex'">Quero você no meu muro</button>
+    <button class="btn-pink-outline">💬</button>
+  </div>
+</div>
+
+<!-- MODAL CONTRATAÇÃO -->
+<div id="hire-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:flex-end;justify-content:center">
+  <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:20px 20px 0 0;padding:28px 22px 40px;width:100%;max-width:480px">
+    <h3 style="font-family:'Space Mono',monospace;font-size:18px;margin-bottom:6px;color:var(--text)">Contratar KREWS</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6">Informe as dimensões do muro e o briefing para enviar o convite ao artista.</p>
+    <div class="field"><label>Largura do muro (metros)</label><input type="number" placeholder="ex: 8" /></div>
+    <div class="field"><label>Altura do muro (metros)</label><input type="number" placeholder="ex: 4" /></div>
+    <div class="field">
+      <label>Tipo de projeto</label>
+      <select><option>Arte Livre (autonomia total ao artista)</option><option>Encomenda (com briefing)</option></select>
+    </div>
+    <div class="field"><label>Briefing / referências</label><textarea placeholder="Descreva o que você imagina para o muro..."></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn-green" style="flex:1;padding:13px" onclick="document.getElementById('hire-modal').style.display='none'">Enviar convite →</button>
+      <button class="modal-cancel" onclick="document.getElementById('hire-modal').style.display='none'">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ VALIDAÇÃO ═══════════ -->
+<div id="page-validar" class="page">
+  <div class="valid-page">
+    <div class="valid-glow">✅</div>
+    <div class="valid-title">Autorização Válida</div>
+    <p class="valid-sub">Este projeto está legalizado e autorizado<br>pela plataforma + Cor na Cidade</p>
+    <div class="valid-card">
+      <div class="vrow"><span class="vl">Artista</span><span class="vv">KREWS (João P. da Silva)</span></div>
+      <div class="vrow"><span class="vl">CPF Artista</span><span class="vv">***.456.789-**</span></div>
+      <div class="vrow"><span class="vl">Proprietário</span><span class="vv">M. Hoffmann</span></div>
+      <div class="vrow"><span class="vl">Endereço</span><span class="vv">Rua Iguaçu, 420 — Centro, Blumenau</span></div>
+      <div class="vrow"><span class="vl">Período autorizado</span><span class="vv">20/06 – 25/06/2025</span></div>
+      <div class="vrow"><span class="vl">Tipo</span><span class="vv">Arte Livre · Autonomia Criativa</span></div>
+      <div class="vrow"><span class="vl">Hash</span><span class="vv" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--green)">a3f9c2d1...7b1e</span></div>
+    </div>
+    <div class="valid-qr">
+      <div class="qr-sub">Verificado em</div>
+      <div class="qr-hash">cadastreseumuro.com.br/validar/a3f9c2</div>
+    </div>
+    <div style="margin-top:14px;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;width:100%;text-align:left">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Base legal</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">O proprietário declarou, sob as penas dos Arts. 299 e 171 do Código Penal Brasileiro, ser o legítimo proprietário/possuidor do imóvel e autorizou expressamente a execução da obra no período indicado.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DASHBOARD ARTISTA ═══════════ -->
+<div id="page-dash-artista" class="page">
+  <div class="dash-wrap">
+    <div class="dash-top">
+      <div class="dash-ava" style="background:linear-gradient(135deg,#0a2018,#00c49a);color:#0a1a12">KW</div>
+      <div>
+        <div class="dash-hey">Bem-vindo de volta,</div>
+        <div class="dash-uname">KREWS</div>
+      </div>
+    </div>
+    <div class="dash-cards">
+      <div class="dc"><div class="dc-l">Saldo disponível</div><div class="dc-v" style="color:var(--green)">R$840</div><div class="dc-s">Pronto para saque</div></div>
+      <div class="dc"><div class="dc-l">Em escrow</div><div class="dc-v" style="color:var(--pink)">R$1.200</div><div class="dc-s">Aguardando aprovação</div></div>
+      <div class="dc"><div class="dc-l">Obras realizadas</div><div class="dc-v" style="color:var(--yellow)">12</div><div class="dc-s">Em Blumenau</div></div>
+      <div class="dc"><div class="dc-l">Nota média</div><div class="dc-v" style="color:var(--purple)">4.9</div><div class="dc-s">★ pelos proprietários</div></div>
+    </div>
+    <div class="section-title">Projetos ativos</div>
+    <div class="proj-item">
+      <div class="pdot" style="background:var(--yellow)"></div>
+      <div><div class="ptitle">Galpão Velha</div><div class="pmeta">Início em 3 dias</div></div>
+      <span class="pstatus s-and">EM ANDAMENTO</span>
+    </div>
+    <div class="proj-item">
+      <div class="pdot" style="background:var(--purple)"></div>
+      <div><div class="ptitle">Muro Cia. Hering</div><div class="pmeta">Proposta enviada</div></div>
+      <span class="pstatus s-prop">PROPOSTA</span>
+    </div>
+    <div class="proj-item">
+      <div class="pdot" style="background:var(--green)"></div>
+      <div><div class="ptitle">Muro Rua Iguaçu</div><div class="pmeta">Concluído · Jun 2025</div></div>
+      <span class="pstatus s-pago">PAGO</span>
+    </div>
+    <div style="margin-top:8px;padding:16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px">
+      <div class="section-title" style="margin-bottom:10px">Simulador de preço</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+        <label style="font-size:12px;color:var(--text2);white-space:nowrap">Largura (m)</label>
+        <input type="range" id="w" min="1" max="20" value="8" step="1" style="flex:1">
+        <span id="wv" style="font-family:'Space Mono',monospace;font-size:13px;color:var(--green);min-width:28px">8m</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+        <label style="font-size:12px;color:var(--text2);white-space:nowrap">Altura (m)</label>
+        <input type="range" id="h" min="1" max="10" value="4" step="1" style="flex:1">
+        <span id="hv" style="font-family:'Space Mono',monospace;font-size:13px;color:var(--green);min-width:28px">4m</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px">
+        <span style="font-size:12px;color:var(--text3)">Valor estimado (80% artista)</span>
+        <span id="total" style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--green)">R$1.152</span>
+      </div>
+    </div>
+    <button class="btn-green" style="width:100%;padding:14px;margin-top:16px">Solicitar saque →</button>
+    <div style="margin-top:12px">
+      <div class="section-title" style="margin-bottom:10px">Autorizações emitidas</div>
+      <div style="padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="show('validar',document.querySelectorAll('.snav-btn')[4])">
+        <div>
+          <div style="font-size:13px;font-weight:600">Habeas Corpus #001</div>
+          <div style="font-size:11px;color:var(--text3)">Rua Iguaçu · Jun 2025</div>
+        </div>
+        <span style="font-size:12px;color:var(--green)">Ver PDF →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DASHBOARD PROPRIETÁRIO ═══════════ -->
+<div id="page-dash-prop" class="page">
+  <div class="dash-wrap">
+    <div class="dash-top">
+      <div class="dash-ava" style="background:linear-gradient(135deg,#20081a,#ff3cac55);color:var(--pink)">MH</div>
+      <div>
+        <div class="dash-hey">Painel do Proprietário</div>
+        <div class="dash-uname">M. Hoffmann</div>
+      </div>
+    </div>
+    <div class="dash-cards">
+      <div class="dc"><div class="dc-l">Muros cadastrados</div><div class="dc-v" style="color:var(--pink)">3</div><div class="dc-s">2 disponíveis</div></div>
+      <div class="dc"><div class="dc-l">Propostas recebidas</div><div class="dc-v" style="color:var(--green)">7</div><div class="dc-s">2 aguardando resp.</div></div>
+    </div>
+    <div class="section-title">Aprovação pendente</div>
+    <div style="background:var(--bg2);border:1px solid rgba(255,207,51,0.2);border-radius:12px;padding:18px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div>
+          <div style="font-size:14px;font-weight:700">Muro Rua XV</div>
+          <div style="font-size:12px;color:var(--text2)">Obra concluída por KREWS · 24/06/2025</div>
+        </div>
+        <span class="badge badge-yellow">AGUARDANDO</span>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+          <div class="ba-label">Antes</div>
+          <div class="ba-label">Depois</div>
+        </div>
+        <div class="before-after">
+          <div class="ba-item" style="background:linear-gradient(135deg,#2a2a2a,#444)">🧱</div>
+          <div class="ba-item" style="background:linear-gradient(135deg,#0a2018,#00c49a)">🎨</div>
+        </div>
+        <div class="approve-row">
+          <button class="btn-approve">✓ Aprovar obra</button>
+          <button class="btn-contest">Contestar</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-title">Propostas recebidas</div>
+    <div class="proj-item">
+      <div class="pdot" style="background:var(--green)"></div>
+      <div><div class="ptitle">KREWS → Muro Garcia</div><div class="pmeta">Muralismo · Arte livre</div></div>
+      <span class="pstatus s-prop">VER</span>
+    </div>
+    <div class="proj-item">
+      <div class="pdot" style="background:var(--purple)"></div>
+      <div><div class="ptitle">MORSE → Muro Rua XV</div><div class="pmeta">Bomb/Letras · R$1.200</div></div>
+      <span class="pstatus s-prop">VER</span>
+    </div>
+    <button class="btn-pink-outline" style="width:100%;padding:14px;margin-top:16px" onclick="show('cadastro-muro',document.querySelectorAll('.snav-btn')[7])">+ Cadastrar novo muro →</button>
+  </div>
+</div>
+
+<!-- ═══════════ CADASTRO DE MURO ═══════════ -->
+<div id="page-cadastro-muro" class="page">
+  <div style="padding:24px">
+    <div class="label">Proprietário</div>
+    <h2 style="font-family:'Space Mono',monospace;font-size:24px;font-weight:700;margin-bottom:6px">Cadastrar Muro</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.6">Seu muro será verificado pela equipe em até 48h. Após aprovação, ficará visível no mapa para os artistas.</p>
+    <div class="field"><label>Título do muro</label><input type="text" placeholder="ex: Muro do Galpão Centro"></div>
+    <div class="field"><label>Bairro (visível publicamente)</label><input type="text" placeholder="ex: Centro, Garcia, Velha..."></div>
+    <div class="field"><label>Endereço completo (privado)</label><input type="text" placeholder="Rua e número — só revelado após match"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Largura (m)</label><input type="number" placeholder="8"></div>
+      <div class="field"><label>Altura (m)</label><input type="number" placeholder="4"></div>
+    </div>
+    <div class="field">
+      <label>Tipo de projeto aceito</label>
+      <select><option>Arte Livre (artista tem autonomia)</option><option>Encomenda (com briefing)</option><option>Ambos</option></select>
+    </div>
+    <div class="field"><label>Descrição do muro</label><textarea placeholder="Fale sobre o espaço, orientação solar, o que você espera..."></textarea></div>
+
+    <div style="background:var(--pink-bg);border:1px solid var(--pink-border);border-radius:10px;padding:16px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;color:var(--pink);margin-bottom:6px">🔐 Verificação KYC (privada)</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px">Para garantir a segurança dos artistas, precisamos verificar que você é o legítimo proprietário. Estes documentos são confidenciais e jamais visíveis para artistas.</div>
+      <div class="field"><label>Comprovante de residência (água, luz ou internet)</label><input type="file" style="padding:8px"></div>
+      <div class="field"><label>Selfie em frente ao muro</label><input type="file" style="padding:8px"></div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start">
+      <input type="checkbox" id="kyc-check" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:var(--green)">
+      <label for="kyc-check" style="font-size:12px;color:var(--text2);line-height:1.6;cursor:pointer">Declaro, sob as penas da lei (Art. 299 — Falsidade Ideológica e Art. 171 — Estelionato do Código Penal Brasileiro), ser o legítimo proprietário e/ou possuidor legal deste imóvel e autorizo a execução de obra artística em sua fachada.</label>
+    </div>
+    <button class="btn-green" style="width:100%;padding:16px">Enviar para análise →</button>
+    <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:12px">Você receberá uma notificação assim que o muro for aprovado</p>
+  </div>
+</div>
+
+<script>
+function show(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.snav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (btn && btn.classList) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.filter-row').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Animated counters
+function animateCounter(id, target, duration) {
+  const el = document.getElementById(id);
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target; clearInterval(timer); return; }
+    el.textContent = Math.floor(start);
+  }, 16);
+}
+setTimeout(() => {
+  animateCounter('s1', 47, 1200);
+  animateCounter('s2', 23, 1000);
+  animateCounter('s3', 61, 1400);
+}, 400);
+
+// Price simulator
+const wSlider = document.getElementById('w');
+const hSlider = document.getElementById('h');
+const wVal = document.getElementById('wv');
+const hVal = document.getElementById('hv');
+const total = document.getElementById('total');
+function updatePrice() {
+  const w = parseInt(wSlider.value);
+  const h = parseInt(hSlider.value);
+  const m2 = w * h;
+  const pricePerM2 = 45;
+  const gross = m2 * pricePerM2;
+  const artist = Math.round(gross * 0.8);
+  wVal.textContent = w + 'm';
+  hVal.textContent = h + 'm';
+  total.textContent = 'R$' + artist.toLocaleString('pt-BR');
+}
+if (wSlider) { wSlider.addEventListener('input', updatePrice); hSlider.addEventListener('input', updatePrice); }
+</script>
+
+<!-- Projeto estruturado para GitHub + Vercel -->
+</body>
+</html>
